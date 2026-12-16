@@ -1,0 +1,17 @@
+{
+  "description": "Isolated LLM qualitative extraction validated against LLMComponentNotes contract",
+  "llm_provider": "openai",
+  "sandboxed_input_sent_to_llm": "<datasheet_text>\n32-bit Arm Cortex-M4 MCU, LQFP-48 SMD, AEC-Q100 Grade 1, RoHS & REACH compliant. Derate clock frequency above 105C ambient.\n</datasheet_text>",
+  "validated_llm_output": {
+    "component_category": "IC_MCU",
+    "mounting_type": "SMD",
+    "package_code": "LQFP-48",
+    "rohs_compliant": true,
+    "reach_compliant": true,
+    "automotive_grade_aec": true,
+    "thermal_or_derating_warnings": [
+      "Derate clock frequency above 105C ambient."
+    ],
+    "engineering_summary": "32-bit Arm Cortex-M4 MCU suitable for automotive applications, compliant with RoHS and REACH."
+  }
+}

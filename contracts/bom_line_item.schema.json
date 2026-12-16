@@ -1,0 +1,167 @@
+{
+  "additionalProperties": false,
+  "description": "System B (Output Contract): Standardized record pushed to ERP BOM Master API.",
+  "properties": {
+    "idempotency_key": {
+      "maxLength": 64,
+      "minLength": 64,
+      "title": "Idempotency Key",
+      "type": "string"
+    },
+    "mpn": {
+      "title": "Mpn",
+      "type": "string"
+    },
+    "manufacturer": {
+      "title": "Manufacturer",
+      "type": "string"
+    },
+    "supplier_name": {
+      "title": "Supplier Name",
+      "type": "string"
+    },
+    "voltage_max_v": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "title": "Voltage Max V"
+    },
+    "current_max_a": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "title": "Current Max A"
+    },
+    "temp_min_c": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "title": "Temp Min C"
+    },
+    "temp_max_c": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "title": "Temp Max C"
+    },
+    "unit_price": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "title": "Unit Price"
+    },
+    "currency": {
+      "title": "Currency",
+      "type": "string"
+    },
+    "lead_time_days": {
+      "title": "Lead Time Days",
+      "type": "integer"
+    },
+    "component_category": {
+      "title": "Component Category",
+      "type": "string"
+    },
+    "mounting_type": {
+      "title": "Mounting Type",
+      "type": "string"
+    },
+    "package_code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Package Code"
+    },
+    "rohs_compliant": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Rohs Compliant"
+    },
+    "reach_compliant": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Reach Compliant"
+    },
+    "automotive_grade_aec": {
+      "title": "Automotive Grade Aec",
+      "type": "boolean"
+    },
+    "thermal_or_derating_warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Thermal Or Derating Warnings",
+      "type": "array"
+    },
+    "engineering_summary": {
+      "title": "Engineering Summary",
+      "type": "string"
+    }
+  },
+  "required": [
+    "idempotency_key",
+    "mpn",
+    "manufacturer",
+    "supplier_name",
+    "voltage_max_v",
+    "current_max_a",
+    "temp_min_c",
+    "temp_max_c",
+    "unit_price",
+    "currency",
+    "lead_time_days",
+    "component_category",
+    "mounting_type",
+    "package_code",
+    "rohs_compliant",
+    "reach_compliant",
+    "automotive_grade_aec",
+    "thermal_or_derating_warnings",
+    "engineering_summary"
+  ],
+  "title": "BOMLineItem",
+  "type": "object",
+  "$schema": "https://json-schema.org"
+}

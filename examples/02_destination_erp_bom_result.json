@@ -1,0 +1,33 @@
+{
+  "description": "System B (ERP BOM Master API) outbound payload and 201 Created response",
+  "endpoint": "POST /api/v1/erp/bom-items",
+  "request_payload_bom_line_item": {
+    "idempotency_key": "0554fd056c5059f6f83d52f47495ccae93f5a570f2a0d848883991fa4337617a",
+    "mpn": "STM32G431CBU6",
+    "manufacturer": "STMicroelectronics",
+    "supplier_name": "Mouser Europe",
+    "voltage_max_v": "3.3",
+    "current_max_a": "0.0005",
+    "temp_min_c": "-40",
+    "temp_max_c": "125",
+    "unit_price": "2.48",
+    "currency": "EUR",
+    "lead_time_days": 14,
+    "component_category": "IC_MCU",
+    "mounting_type": "SMD",
+    "package_code": "LQFP-48",
+    "rohs_compliant": true,
+    "reach_compliant": true,
+    "automotive_grade_aec": true,
+    "thermal_or_derating_warnings": [
+      "Derate clock frequency above 105C ambient."
+    ],
+    "engineering_summary": "32-bit Arm Cortex-M4 MCU suitable for automotive applications, compliant with RoHS and REACH."
+  },
+  "destination_response": {
+    "http_status": 201,
+    "status": "created",
+    "catalog_sku": "SKU-IC_-1001",
+    "mpn": "STM32G431CBU6"
+  }
+}

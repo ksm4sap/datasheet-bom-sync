@@ -1,0 +1,31 @@
+[
+  {
+    "mpn": "TPS54302DDCR",
+    "manufacturer": "Texas Instruments",
+    "supplier_name": "Mouser Europe",
+    "voltage_value": "28000",
+    "voltage_unit": "mV",
+    "current_value": "3",
+    "current_unit": "A",
+    "temp_min_c": "-40",
+    "temp_max_c": "125",
+    "unit_price": "1.18",
+    "currency": "EUR",
+    "lead_time_days": 10,
+    "raw_datasheet_text": "28V 3A synchronous buck converter in SOT-23-6 SMD package. RoHS compliant."
+  },
+  {
+    "mpn": "bad mpn!",
+    "manufacturer": "Unknown",
+    "supplier_name": "Test Vendor",
+    "voltage_value": "-5",
+    "voltage_unit": "V",
+    "current_value": "100",
+    "current_unit": "mA",
+    "temp_min_c": "120",
+    "temp_max_c": "40",
+    "unit_price": "0",
+    "currency": "EUR",
+    "lead_time_days": 5
+  }
+]

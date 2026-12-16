@@ -1,0 +1,92 @@
+{
+  "additionalProperties": false,
+  "description": "Internal AI Sub-Contract: Scoped strictly to qualitative datasheet metadata.",
+  "properties": {
+    "component_category": {
+      "default": "OTHER",
+      "enum": [
+        "CAPACITOR",
+        "RESISTOR",
+        "IC_MCU",
+        "IC_POWER",
+        "CONNECTOR",
+        "SENSOR",
+        "DISCRETE_SEMI",
+        "OTHER"
+      ],
+      "title": "Component Category",
+      "type": "string"
+    },
+    "mounting_type": {
+      "default": "UNKNOWN",
+      "enum": [
+        "SMD",
+        "THROUGH_HOLE",
+        "CHASSIS",
+        "UNKNOWN"
+      ],
+      "title": "Mounting Type",
+      "type": "string"
+    },
+    "package_code": {
+      "anyOf": [
+        {
+          "maxLength": 30,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Package Code"
+    },
+    "rohs_compliant": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rohs Compliant"
+    },
+    "reach_compliant": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reach Compliant"
+    },
+    "automotive_grade_aec": {
+      "default": false,
+      "title": "Automotive Grade Aec",
+      "type": "boolean"
+    },
+    "thermal_or_derating_warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Thermal Or Derating Warnings",
+      "type": "array"
+    },
+    "engineering_summary": {
+      "maxLength": 300,
+      "title": "Engineering Summary",
+      "type": "string"
+    }
+  },
+  "required": [
+    "engineering_summary"
+  ],
+  "title": "LLMComponentNotes",
+  "type": "object",
+  "$schema": "https://json-schema.org"
+}

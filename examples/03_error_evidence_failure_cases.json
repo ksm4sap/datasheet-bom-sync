@@ -1,0 +1,93 @@
+{
+  "description": "Recorded failure evidence across input validation, ERP 409 conflict, and malformed LLM output",
+  "failure_case_1_invalid_source_spec": {
+    "pipeline_outcome": {
+      "status": "QUARANTINED_INVALID",
+      "mpn": "BAD-SPEC-001",
+      "user_message": "Invalid component input at 'voltage_value': Input should be greater than 0. Fix source quote and re-submit.",
+      "error_count": 1
+    },
+    "quarantine_file": "data/quarantine/invalid_specs.jsonl",
+    "quarantine_record": {
+      "quarantined_at": "2026-12-16T11:30:12.936536+00:00",
+      "reason": "Invalid component input at 'voltage_value': Input should be greater than 0. Fix source quote and re-submit.",
+      "payload": {
+        "mpn": "BAD-SPEC-001",
+        "manufacturer": "STMicroelectronics",
+        "supplier_name": "Mouser Europe",
+        "voltage_value": "-12",
+        "voltage_unit": "mV",
+        "current_value": "500",
+        "current_unit": "uA",
+        "temp_min_c": "125",
+        "temp_max_c": "40",
+        "unit_price": "2.48",
+        "currency": "EUR",
+        "lead_time_days": 14,
+        "raw_datasheet_text": "32-bit Arm Cortex-M4 MCU, LQFP-48 SMD, AEC-Q100 Grade 1, RoHS & REACH compliant. Derate clock frequency above 105C ambient."
+      }
+    }
+  },
+  "failure_case_2_erp_409_conflict": {
+    "pipeline_outcome": {
+      "status": "QUARANTINED_ERP_REJECTED",
+      "mpn": "STM32G431CBU6",
+      "user_message": "ERP BOM API rejected STM32G431CBU6: ERP rejected (409): {\"detail\":\"Duplicate MPN already registered under SKU-IC_-1001\"}. Review in erp_rejected.jsonl."
+    },
+    "quarantine_file": "data/quarantine/erp_rejected.jsonl",
+    "quarantine_record": {
+      "quarantined_at": "2026-12-16T11:30:14.698388+00:00",
+      "reason": "ERP rejected (409): {\"detail\":\"Duplicate MPN already registered under SKU-IC_-1001\"}",
+      "payload": {
+        "idempotency_key": "0554fd056c5059f6f83d52f47495ccae93f5a570f2a0d848883991fa4337617a",
+        "mpn": "STM32G431CBU6",
+        "manufacturer": "STMicroelectronics",
+        "supplier_name": "Mouser Europe",
+        "voltage_max_v": "3.3",
+        "current_max_a": "0.0005",
+        "temp_min_c": "-40",
+        "temp_max_c": "125",
+        "unit_price": "2.48",
+        "currency": "EUR",
+        "lead_time_days": 14,
+        "component_category": "IC_MCU",
+        "mounting_type": "SMD",
+        "package_code": "LQFP-48",
+        "rohs_compliant": true,
+        "reach_compliant": true,
+        "automotive_grade_aec": true,
+        "thermal_or_derating_warnings": [
+          "Derate clock frequency above 105C ambient."
+        ],
+        "engineering_summary": "32-bit Arm Cortex-M4 MCU suitable for automotive applications, compliant with RoHS and REACH."
+      }
+    }
+  },
+  "failure_case_3_malformed_llm_output": {
+    "pipeline_outcome": {
+      "status": "QUARANTINED_LLM_INVALID",
+      "mpn": "STM32G474RET6",
+      "user_message": "AI metadata validation failed for STM32G474RET6: 1 schema violation(s)."
+    },
+    "quarantine_file": "data/quarantine/invalid_specs.jsonl",
+    "quarantine_record": {
+      "quarantined_at": "2026-12-16T11:30:14.702373+00:00",
+      "reason": "AI metadata validation failed for STM32G474RET6: 1 schema violation(s).",
+      "payload": {
+        "mpn": "STM32G474RET6",
+        "manufacturer": "STMicroelectronics",
+        "supplier_name": "Mouser Europe",
+        "voltage_value": "3300",
+        "voltage_unit": "mV",
+        "current_value": "500",
+        "current_unit": "uA",
+        "temp_min_c": "-40",
+        "temp_max_c": "125",
+        "unit_price": "2.48",
+        "currency": "EUR",
+        "lead_time_days": 14,
+        "raw_datasheet_text": "32-bit Arm Cortex-M4 MCU, LQFP-48 SMD, AEC-Q100 Grade 1, RoHS & REACH compliant. Derate clock frequency above 105C ambient."
+      }
+    }
+  }
+}

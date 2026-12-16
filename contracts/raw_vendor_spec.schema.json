@@ -1,0 +1,146 @@
+{
+  "additionalProperties": false,
+  "description": "System A (Input Contract): Untrusted component spec from Supplier Intake.",
+  "properties": {
+    "mpn": {
+      "pattern": "^[A-Z0-9][A-Z0-9-./]{2,39}$",
+      "title": "Mpn",
+      "type": "string"
+    },
+    "manufacturer": {
+      "maxLength": 100,
+      "minLength": 2,
+      "title": "Manufacturer",
+      "type": "string"
+    },
+    "supplier_name": {
+      "maxLength": 100,
+      "minLength": 2,
+      "title": "Supplier Name",
+      "type": "string"
+    },
+    "voltage_value": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "title": "Voltage Value"
+    },
+    "voltage_unit": {
+      "enum": [
+        "mV",
+        "V",
+        "kV"
+      ],
+      "title": "Voltage Unit",
+      "type": "string"
+    },
+    "current_value": {
+      "anyOf": [
+        {
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "title": "Current Value"
+    },
+    "current_unit": {
+      "enum": [
+        "uA",
+        "mA",
+        "A"
+      ],
+      "title": "Current Unit",
+      "type": "string"
+    },
+    "temp_min_c": {
+      "anyOf": [
+        {
+          "minimum": -273.15,
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "title": "Temp Min C"
+    },
+    "temp_max_c": {
+      "anyOf": [
+        {
+          "maximum": 1000.0,
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "title": "Temp Max C"
+    },
+    "unit_price": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "title": "Unit Price"
+    },
+    "currency": {
+      "enum": [
+        "EUR",
+        "USD",
+        "GBP",
+        "CHF"
+      ],
+      "title": "Currency",
+      "type": "string"
+    },
+    "lead_time_days": {
+      "minimum": 0,
+      "title": "Lead Time Days",
+      "type": "integer"
+    },
+    "raw_datasheet_text": {
+      "anyOf": [
+        {
+          "maxLength": 5000,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Raw Datasheet Text"
+    }
+  },
+  "required": [
+    "mpn",
+    "manufacturer",
+    "supplier_name",
+    "voltage_value",
+    "voltage_unit",
+    "current_value",
+    "current_unit",
+    "temp_min_c",
+    "temp_max_c",
+    "unit_price",
+    "currency",
+    "lead_time_days"
+  ],
+  "title": "RawVendorSpec",
+  "type": "object",
+  "$schema": "https://json-schema.org"
+}
