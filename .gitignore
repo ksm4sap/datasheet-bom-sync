@@ -1,8 +1,0 @@
-.env
-gitignore
-.venv/
-__pycache__/
-*.py[cod]
-.pytest_cache/
-data/idempotency_store.db
-data/quarantine/*.jsonl
